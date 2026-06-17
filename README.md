@@ -37,6 +37,79 @@ The class order must stay:
 1 = Bird
 ```
 
+## Download Dataset and Weights
+
+The dataset and pretrained weights are distributed as Google Drive files. Replace
+the placeholder URLs below with the final shared links before publishing a
+replication package.
+
+### Option A: Download in a Browser
+
+Download the CBD archive from Google Drive:
+
+```text
+<CBD_DATASET_GOOGLE_DRIVE_URL>
+```
+
+Place it at the project root as:
+
+```text
+Complex_Background_Dataset(CBD).zip
+```
+
+Then extract it:
+
+```bash
+unzip 'Complex_Background_Dataset(CBD).zip' -d .
+```
+
+Download the four pretrained weight files from Google Drive:
+
+```text
+YOLOv5:     <YOLOV5_WEIGHTS_GOOGLE_DRIVE_URL>
+YOLOv8:     <YOLOV8_WEIGHTS_GOOGLE_DRIVE_URL>
+Faster R-CNN: <FASTER_RCNN_WEIGHTS_GOOGLE_DRIVE_URL>
+RetinaNet:  <RETINANET_WEIGHTS_GOOGLE_DRIVE_URL>
+```
+
+Place them under `Weights/` with these exact filenames:
+
+```text
+Weights/Yolov5_best.pt
+Weights/Yolov8_best.pt
+Weights/Faster_model_final.pth
+Weights/Retina_model_final.pth
+```
+
+### Option B: Download with `gdown`
+
+Install `gdown` in the active environment:
+
+```bash
+python -m pip install gdown
+```
+
+Download and extract the dataset:
+
+```bash
+gdown --fuzzy '<CBD_DATASET_GOOGLE_DRIVE_URL>' -O 'Complex_Background_Dataset(CBD).zip'
+unzip 'Complex_Background_Dataset(CBD).zip' -d .
+```
+
+Download the weights:
+
+```bash
+mkdir -p Weights
+gdown --fuzzy '<YOLOV5_WEIGHTS_GOOGLE_DRIVE_URL>' -O Weights/Yolov5_best.pt
+gdown --fuzzy '<YOLOV8_WEIGHTS_GOOGLE_DRIVE_URL>' -O Weights/Yolov8_best.pt
+gdown --fuzzy '<FASTER_RCNN_WEIGHTS_GOOGLE_DRIVE_URL>' -O Weights/Faster_model_final.pth
+gdown --fuzzy '<RETINANET_WEIGHTS_GOOGLE_DRIVE_URL>' -O Weights/Retina_model_final.pth
+```
+
+After extraction, confirm that the dataset matches the layout below. If the
+archive extracts into a nested directory, move or rename it so the final folder
+is exactly `Complex_Background_Dataset(CBD)/`.
+
 ## Dataset Layout
 
 The scripts expect this layout:
@@ -97,6 +170,23 @@ Verify the environment:
 python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"
 python -c "import detectron2; print(detectron2.__version__)"
 python -c "from ultralytics import YOLO; print('ultralytics ok')"
+```
+
+### YOLOv5 Folder
+
+`setup_uavd_cbra_env.sh` clones YOLOv5 automatically if `yolov5/` is missing.
+To set it up manually instead:
+
+```bash
+git clone https://github.com/ultralytics/yolov5 yolov5
+python -m pip install -r yolov5/requirements.txt
+```
+
+The scripts default to `./yolov5`. If YOLOv5 is located elsewhere, pass:
+
+```bash
+python run_validation_all_models.py --yolov5-dir /path/to/yolov5
+python run_test_validation_all_models.py --yolov5-dir /path/to/yolov5
 ```
 
 ## Reproduction Workflow

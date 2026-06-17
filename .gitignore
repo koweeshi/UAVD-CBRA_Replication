@@ -6,7 +6,9 @@ CLAUDE.md
 
 # Large local datasets and model artifacts
 Complex_Background_Dataset(CBD)/
+Complex_Background_Dataset(CBD).zip
 Weights/
+Weights.zip
 
 # Generated outputs
 results/
