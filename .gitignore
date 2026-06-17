@@ -1,0 +1,24 @@
+# Local/private agent metadata
+.agents/
+.codex/
+AGENTS.md
+CLAUDE.md
+
+# Large local datasets and model artifacts
+Complex_Background_Dataset(CBD)/
+Weights/
+
+# Generated outputs
+results/
+__pycache__/
+*.py[cod]
+
+# Local/vendor checkouts
+UAVD-CBRA/
+yolov5/
+
+# Presentation/source documents
+Documents/
+
+# Local notebook drafts/exports
+*.ipynb
