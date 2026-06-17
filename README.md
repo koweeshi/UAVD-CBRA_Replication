@@ -66,10 +66,7 @@ unzip 'Complex_Background_Dataset(CBD).zip' -d .
 Download the four pretrained weight files from Google Drive:
 
 ```text
-YOLOv5:     <YOLOV5_WEIGHTS_GOOGLE_DRIVE_URL>
-YOLOv8:     <YOLOV8_WEIGHTS_GOOGLE_DRIVE_URL>
-Faster R-CNN: <FASTER_RCNN_WEIGHTS_GOOGLE_DRIVE_URL>
-RetinaNet:  <RETINANET_WEIGHTS_GOOGLE_DRIVE_URL>
+https://drive.google.com/file/d/1xo8xXmvCuKnjAIdV8s2-o1s8quuprAEE/view?usp=drive_link
 ```
 
 Place them under `Weights/` with these exact filenames:
@@ -92,18 +89,15 @@ python -m pip install gdown
 Download and extract the dataset:
 
 ```bash
-gdown --fuzzy '<CBD_DATASET_GOOGLE_DRIVE_URL>' -O 'Complex_Background_Dataset(CBD).zip'
+gdown 'https://drive.google.com/file/d/19rRjufmSzLNd1UhWktp-BQXqfacMLASy/view?usp=drive_link' -O 'Complex_Background_Dataset(CBD).zip'
 unzip 'Complex_Background_Dataset(CBD).zip' -d .
 ```
 
 Download the weights:
 
 ```bash
-mkdir -p Weights
-gdown --fuzzy '<YOLOV5_WEIGHTS_GOOGLE_DRIVE_URL>' -O Weights/Yolov5_best.pt
-gdown --fuzzy '<YOLOV8_WEIGHTS_GOOGLE_DRIVE_URL>' -O Weights/Yolov8_best.pt
-gdown --fuzzy '<FASTER_RCNN_WEIGHTS_GOOGLE_DRIVE_URL>' -O Weights/Faster_model_final.pth
-gdown --fuzzy '<RETINANET_WEIGHTS_GOOGLE_DRIVE_URL>' -O Weights/Retina_model_final.pth
+gdown 'https://drive.google.com/file/d/1xo8xXmvCuKnjAIdV8s2-o1s8quuprAEE/view?usp=drive_link' -O 'Weights.zip'
+unzip 'Weights.zip' -d .
 ```
 
 After extraction, confirm that the dataset matches the layout below. If the
